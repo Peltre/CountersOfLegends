@@ -14,6 +14,7 @@ async function getVersion() {
     return version = data[0]
 }
 
+// Function to fetch all champs with name, id & image
 async function getChampions() {
     let gameVersion = await getVersion()
     const response = await fetch(
@@ -30,6 +31,18 @@ async function getChampions() {
             name: champ.name,
             image: `https://ddragon.leagueoflegends.com/cdn/${gameVersion}/img/champion/${champ.id}.png`
         }))
+}
 
+// Function to fetch a single champions data
+async function getChampion(champId) {
+    let gameVersion = await getVersion()
+    const response = await fetch(
+        `https://ddragon.leagueoflegends.com/cdn/${gameVersion}/data/en_US/champion/${champId}.json`
+    )
+    if (!response.ok) throw new Error(`Failed to fetch ${champId}'s information`)
+
+    const data = await response.json();
+    const champObj = Object.values(data.data)[0]
+    return champObj
 }
 
