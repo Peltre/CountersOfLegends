@@ -11,7 +11,25 @@ async function getVersion() {
     )
     if (!response.ok) throw new Error(`Failed to fetch game version`)
     const data = await response.json();
-    return data[0]
+    return version = data[0]
+}
+
+async function getChampions() {
+    let gameVersion = await getVersion()
+    const response = await fetch(
+        `https://ddragon.leagueoflegends.com/cdn/${gameVersion}/data/en_US/champion.json`
+    )
+    if (!response.ok) throw new Error(`Failed to fetch champion information`)
+    const data = await response.json();
+
+    const allChamps = Object.values(data.data)
+
+    return allChamps
+        .map(champ => ({
+            id: champ.id,
+            name: champ.name,
+            image: `https://ddragon.leagueoflegends.com/cdn/${gameVersion}/img/champion/${champ.id}.png`
+        }))
 
 }
 
